@@ -24,6 +24,11 @@ body {
 
 }
 
+#logo {
+    user-select: none;
+    cursor: pointer;
+}
+
 button {
 
     background-color: var(--accent);
