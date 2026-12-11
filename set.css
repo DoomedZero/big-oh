@@ -24,3 +24,15 @@ textarea,
 select {
     font: inherit;
 }
+
+h1,h2,h3,p {
+    margin-bottom: 8px;
+}
+
+li {
+    margin-bottom: 4;
+}
+
+div {
+    border-radius: 4px;
+}
