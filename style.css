@@ -1,9 +1,37 @@
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+:root {
+    --bg: #ffffff;
+    --text: #111827;
+    --surface: #f3f4f6;
+    --accent: #2563eb;
+}
+
+:root[data-theme="dark"] {
+    --bg: #0f172a;
+    --text: #f8fafc;
+    --surface: #1e293b;
+    --accent: #60a5fa;
 }
 
 body {
     font-family: "JetBrains Mono", monospace;
+    background-color: var(--bg);
+    color: var(--text);
+    margin: 0px 10%;
+    padding: 24px;
+}
+
+button {
+    background-color: var(--accent);
+    color: var(--text);
+
+    border: none;
+    border-radius: 2px;
+
+    padding: 8px;
+    font-size: 16px;
+}
+
+nav {
+    display: flex;
+    justify-content: space-around;
 }
