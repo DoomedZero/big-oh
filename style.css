@@ -13,9 +13,12 @@
 }
 
 body {
+
     font-family: "JetBrains Mono", monospace;
+    
     background-color: var(--bg);
     color: var(--text);
+
     margin: 0px 10%;
     padding: 24px;
 }
@@ -39,4 +42,8 @@ button:hover {
 nav {
     display: flex;
     justify-content: space-around;
+}
+
+div {
+    background-color: var(--surface);
 }
