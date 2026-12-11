@@ -6,7 +6,7 @@ export const data = {
                 type: "card",
                 h2: "What is Data?",
                 p: [
-                    "Data is a collection of facts, It can be number, words, measurements, observations.",
+                    "Data is a collection of facts, It can be numbers, words, measurements or observations.",
                     "Data is in unorganized form."
                 ]
             },
@@ -22,7 +22,7 @@ export const data = {
                 type: "card",
                 h2: "What is Data Structure?",
                 p: [
-                    "DS is a way of organizing / storing data so that it can be used efficiently and effectivily."
+                    "DS is a way of organizing / storing data so that it can be used efficiently and effectively."
                 ],
 
                 sub: [
@@ -31,7 +31,7 @@ export const data = {
                         li: [
                             "Faster searching",
                             "Effective memory utilization",
-                            "Efficint access"
+                            "Efficient access"
                         ]
                     },
                     {
@@ -198,6 +198,117 @@ export const data = {
                         li: [
                             "Logical values such as true or false",
                             "Used for logical opearion such as- AND, OR, NOT..."
+                        ]
+                    }
+                ]
+            },
+            {
+                type: "card",
+                h2: "Operations on Primitive Data Structure",
+                sub: [
+                    {
+                        li: [
+                            "C - Create",
+                            "R - Read (Select)",
+                            "U - Update (Edit)",
+                            "D - Delete"
+                        ]
+                    }
+                ]
+            }
+        ]
+    },
+    "non primitive ds": {
+        title: "Non-primitive Data Structure",
+        blocks: [
+            {
+                type: "card",
+                h2: "Non-Primitive Data Structures",
+                p: [
+                    "These data structures are derived from primitive data structures",
+                    "More complex type of data structures",
+                    "These data structure are not opearted at machine level",
+                ],
+            },
+            {
+                type: "card",
+                h2: "Array",
+                sub: [
+                    {
+                        li : [
+                            "Linear",
+                            "Homogenous"
+                        ]
+                    }
+                ]
+            },
+            {
+                type: "card",
+                h2: "Stack",
+                sub: [
+                    {
+                        li : [
+                            "Linear",
+                            "LIFO (Last In First Out)",
+                            "TOP pointer",
+                            "PUSH and POP operations"
+                        ]
+                    }
+                ]
+            },
+            {
+                type: "card",
+                h2: "Queue",
+                sub: [
+                    {
+                        li : [
+                            "Linear",
+                            "FIFO (First In First Out)",
+                            "FRONT and REAR pointers"
+                        ]
+                    }
+                ]
+            },
+            {
+                type: "card",
+                h2: "Tree",
+                sub: [
+                    {
+                        li : [
+                            "Non-Linear",
+                            "Root to child connection",
+                            "Hierarchial data structure"
+                        ]
+                    }
+                ]
+            },
+            {
+                type: "card",
+                h2: "Graph",
+                sub: [
+                    {
+                        li : [
+                            "Non-Linear",
+                            "Function of nodes and edges",
+                            "Point to point relationship"
+                        ]
+                    }
+                ]
+            },
+            {
+                type: "card",
+                h2: "Operations on Non-Primitive Data Structure",
+                sub: [
+                    {
+                        li: [
+                            "C - Create",
+                            "R - Read (Select)",
+                            "U - Update (Edit)",
+                            "D - Delete",
+                            "T- Traverse",
+                            "S- Search",
+                            "S- Sort",
+                            "S- Split",
                         ]
                     }
                 ]
