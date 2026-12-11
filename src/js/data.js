@@ -124,5 +124,84 @@ export const data = {
                 ]
             }
         ]
+    },
+    "primitive ds": {
+        title: "Primitive Data Structures",
+        blocks: [
+            {
+                type: "card",
+                h2: "Primitive Data Structures",
+                p: [
+                    "Basic data structures where data is structured at most primitive level",
+                    "Building blocks for DS aka- Primary data types",
+                    "These data structure are opearted at machine level",
+                    "The memory representation of these data structure may vary machine to machine"
+                ],
+            },
+            {
+                type: "card",
+                h2: "Integer",
+                sub: [
+                    {
+                        li: [
+                            "Whole numberical values, ex- 1,-2,3...",
+                            "No deciamal point",
+                            "Can be positive or negative",
+                        ]
+                    }
+                ]
+            },
+            {
+                type: "card",
+                h2: "Flaot (Real)",
+                sub: [
+                    {
+                        li: [
+                            "Numberical values, ex- 1.5,-2.77,3...",
+                            "Deciamal point (Floating point)",
+                            "Can be positive or negative",
+                        ]
+                    }
+                ]
+            },
+            {
+                type: "card",
+                h2: "Character",
+                sub: [
+                    {
+                        li: [
+                            "Alphabetical values, ex- A,b,&...",
+                            "Single alphabet only ",
+                            "Can be uppercase or lowercase",
+                            "Special characters, ex- $, &, *"
+                        ]
+                    }
+                ]
+            },
+            {
+                type: "card",
+                h2: "Pointer",
+                sub: [
+                    {
+                        li: [
+                            "Stores memory address of another variable",
+                            "Used for faster insertion and deletion operation"
+                        ]
+                    }
+                ]
+            },
+            {
+                type: "card",
+                h2: "Boolean",
+                sub: [
+                    {
+                        li: [
+                            "Logical values such as true or false",
+                            "Used for logical opearion such as- AND, OR, NOT..."
+                        ]
+                    }
+                ]
+            }
+        ]
     }
 }
