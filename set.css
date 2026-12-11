@@ -31,6 +31,7 @@ h1,h2,h3,p {
 
 li {
     margin-bottom: 4;
+    list-style: none;
 }
 
 div {

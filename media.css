@@ -1,0 +1,15 @@
+@media screen and (max-width: 768px) {
+
+  body {
+    margin: 0;
+  }
+
+  .p-24 {
+    padding: 12px;
+  }
+
+  .p-12 {
+    padding: 6px;
+  }
+
+}
