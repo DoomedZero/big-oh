@@ -1,5 +1,5 @@
 export const data = {
-    intro: {
+    "intro": {
         title: "Introduction to DS",
         blocks: [
             {
@@ -44,6 +44,25 @@ export const data = {
                             "Statistical analysis"
                         ]
                     }
+                ]
+            }
+        ]
+    },
+    "type of ds": {
+        title: "Types of Data Structures",
+        blocks: [
+            {
+                type: "card",
+                h2: "Primitive",
+                p: [
+                    "Basic data structures, that opeartes at machine level instructions (primitive level)"
+                ]
+            },
+            {
+                type: "card",
+                h2: "Non-Primitive",
+                p: [
+                    "Data structures, that does not opearte at machine level instructions"
                 ]
             }
         ]
