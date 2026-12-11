@@ -18,21 +18,19 @@ body {
     
     background-color: var(--bg);
     color: var(--text);
+    transition: background-color 0.25s ease, color 0.25s ease;
 
     margin: 0px 10%;
 
 }
 
 button {
+    
     background-color: var(--accent);
     color: #f5f5f5;
 
-    border: none;
-    border-radius: 2px;
-
     padding: 8px;
     font-size: 16px;
-    cursor: pointer;
 }
 
 button:hover {

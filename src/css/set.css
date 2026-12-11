@@ -25,7 +25,10 @@ select {
     font: inherit;
 }
 
-h1,h2,h3,p {
+h1,
+h2,
+h3,
+p {
     margin-bottom: 8px;
 }
 
@@ -36,4 +39,12 @@ li {
 
 div {
     border-radius: 4px;
+}
+
+button {
+    user-select: none;
+    cursor: pointer;
+
+    border: none;
+    border-radius: 2px;
 }
