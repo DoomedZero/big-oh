@@ -22,13 +22,18 @@ body {
 
 button {
     background-color: var(--accent);
-    color: var(--text);
+    color: #f8fafc;
 
     border: none;
     border-radius: 2px;
 
     padding: 8px;
     font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    filter: brightness(120%);
 }
 
 nav {
