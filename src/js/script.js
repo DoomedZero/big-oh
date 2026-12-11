@@ -7,9 +7,3 @@ themeButton.addEventListener('click', () => {
     localStorage.setItem('theme', nextTheme);
 
 })
-
-const logo = document.getElementById('logo');
-
-logo.addEventListener('click', () => {
-    window.location.reload();
-})
