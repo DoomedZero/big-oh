@@ -53,16 +53,74 @@ export const data = {
         blocks: [
             {
                 type: "card",
-                h2: "Primitive",
-                p: [
-                    "Basic data structures, that opeartes at machine level instructions (primitive level)"
+                h2: "Based on origin",
+                sub: [
+                    {
+                        h3: "Primitive",
+                        li: [
+                            "Basic data structures, that opeartes at machine level instructions (primitive level)"
+                        ]
+                    },
+                    {
+                        h3: "Non-Primitive",
+                        li: [
+                            "Data structures, that does not opearte at machine level instructions"
+                        ]
+                    }
                 ]
             },
             {
                 type: "card",
-                h2: "Non-Primitive",
-                p: [
-                    "Data structures, that does not opearte at machine level instructions"
+                h2: "Based on traversal",
+                sub: [
+                    {
+                        h3: "Linear",
+                        li: [
+                            "Data stored in linear ways, ex- Array, stack, queue"
+                        ]
+                    },
+                    {
+                        h3: "Non-Linear",
+                        li: [
+                            "Data stored in non linear ways, ex- Tree, Graph"
+                        ]
+                    }
+                ]
+            },
+            {
+                type: "card",
+                h2: "Based on data type uniformity",
+                sub: [
+                    {
+                        h3: "Homogeneous",
+                        li: [
+                            "same data type across structure, ex- only numbers, only words"
+                        ]
+                    },
+                    {
+                        h3: "Non-Homogeneous",
+                        li: [
+                            "multiple data types across structure, ex- node with name and age"
+                        ]
+                    }
+                ]
+            },
+            {
+                type: "card",
+                h2: "Based on size flexibility",
+                sub: [
+                    {
+                        h3: "Static",
+                        li: [
+                            "Fixed size data structures, ex- array"
+                        ]
+                    },
+                    {
+                        h3: "Dynamic",
+                        li: [
+                            "Dynamically increasing / decreasing size of data structures, ex - Linked List"
+                        ]
+                    }
                 ]
             }
         ]
