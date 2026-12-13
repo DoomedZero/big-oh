@@ -23,7 +23,15 @@
 
         <div class="sort-selection">
 
-            <select id="sort-method">
+            <select class="sort-method" id="sort-method-1">
+
+                <option value="" disabled selected>Select Sorting Algorithm</option>
+                <option value="bubble">Bubble Sort</option>
+                <option value="selection">Selection Sort</option>
+
+            </select>
+
+            <select class="sort-method" id="sort-method-2">
 
                 <option value="" disabled selected>Select Sorting Algorithm</option>
                 <option value="bubble">Bubble Sort</option>
@@ -37,7 +45,19 @@
 
     </div>
 
-    <div id="number-container"></div>
+    <div id="sort-container-wrapper">
+
+        <div class="sort-panel">
+            <h2 id="title-1"></h2>
+            <div class="container" id="container-1"></div>
+        </div>
+
+        <div class="sort-panel">
+            <h2 id="title-2"></h2>
+            <div class="container" id="container-2"></div>
+        </div>
+
+    </div>
 
     <script type="module" src="src/js/script.js"></script>
 

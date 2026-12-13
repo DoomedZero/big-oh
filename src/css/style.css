@@ -48,7 +48,14 @@ button {
     gap: 12px;
 }
 
-#number-container {
+#sort-container-wrapper {
+    display: flex;
+    gap: 15px;
+    width: fit-content;
+    margin: 0 auto;
+}
+
+.container {
     display: flex;
     flex-direction: column;
     gap: 15px;
@@ -115,12 +122,12 @@ button {
     gap: 10px;
 }
 
-#sort-method,
-#sort-method::picker(select) {
+.sort-method,
+.sort-method::picker(select) {
     appearance: base-select;
 }
 
-#sort-method {
+.sort-method {
     font: inherit;
     font-size: 0.95rem;
     color: #1e293b;
@@ -133,21 +140,21 @@ button {
     transition: border-color 0.2s, box-shadow 0.2s;
 }
 
-#sort-method:hover {
+.sort-method:hover {
     outline: 2px solid #94a3b8;
     outline-offset: -2px;
 }
 
-#sort-method::picker-icon {
+.sort-method::picker-icon {
     color: #64748b;
     transition: rotate 0.2s ease;
 }
 
-#sort-method:open::picker-icon {
+.sort-method:open::picker-icon {
     rotate: 180deg;
 }
 
-#sort-method::picker(select) {
+.sort-method::picker(select) {
     margin-top: 6px;
     border: 1px solid #e2e8f0;
     border-radius: 8px;
@@ -158,17 +165,17 @@ button {
     transition: opacity 0.2s ease, display 0.2s allow-discrete;
 }
 
-#sort-method:open::picker(select) {
+.sort-method:open::picker(select) {
     opacity: 1;
 }
 
 @starting-style {
-    #sort-method :open::picker(select) {
+    .sort-method :open::picker(select) {
         opacity: 0;
     }
 }
 
-#sort-method option {
+.sort-method option {
     padding: 0.55rem 0.75rem;
     border-radius: 6px;
     transition: background-color 0.15s;

@@ -1,6 +1,4 @@
-const container = document.getElementById("number-container");
-
-function renderArr(arr, i) {
+function renderArr(arr, i, container) {
 
     const row = document.createElement("div");
     row.classList.add("array-row");
@@ -12,7 +10,7 @@ function renderArr(arr, i) {
     container.appendChild(row);
 }
 
-export function bubbleSort(arr) {
+export function bubbleSort(arr, container) {
 
     const array = arr;
 
@@ -20,8 +18,6 @@ export function bubbleSort(arr) {
     let totalComparisons = 0;
     let totalSwaps = 0;
     let i;
-
-    // renderArr(array, -1);
 
     console.log('Initial array: ', JSON.stringify(array));
     console.log("--------------------------------------------------");
@@ -41,7 +37,7 @@ export function bubbleSort(arr) {
 
                 console.log(`Swapped ${array[j + 1]} & ${array[j]} -> `, JSON.stringify(array));
 
-                renderArr(array, i);
+                renderArr(array, i, container);
             }
             else {
                 console.log(`Compared ${array[j]} & ${array[j + 1]} -> ${array[j]} < ${array[j + 1]}`);
@@ -56,7 +52,7 @@ export function bubbleSort(arr) {
 
 }
 
-export function selectionSort(arr) {
+export function selectionSort(arr, container) {
 
     const array = arr;
     
@@ -64,8 +60,6 @@ export function selectionSort(arr) {
     let totalComparisons = 0;
     let totalSwaps = 0;
     let i;
-
-    // renderArr(array, -1);
 
     console.log("Initial Array:", JSON.stringify(array));
     console.log("--------------------------------------------------");
@@ -91,7 +85,7 @@ export function selectionSort(arr) {
             totalSwaps++;
             console.log(`  Swapped index ${i} (${array[minIdx]}) with index ${minIdx} (${array[i]})`);
 
-            renderArr(array, i);
+            renderArr(array, i, container);
 
         } else {
 
@@ -106,7 +100,3 @@ export function selectionSort(arr) {
     console.log('Total Pass: ', i);
     console.log(`Total Comparisons: ${totalComparisons} | Total Swaps: ${totalSwaps}`);
 }
-
-// bubbleSort(arr);
-
-// selectionSort(arr);
