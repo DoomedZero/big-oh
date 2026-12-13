@@ -1,114 +1,144 @@
-function renderArr(arr, i, container) {
+export function bubbleSortSteps(arr) {
 
-    const row = document.createElement("div");
-    row.classList.add("array-row");
+    let steps = [];
+    let n = arr.length;
 
-    row.innerHTML = arr.map(number => {
-        return `<div class="square pass-${i + 1}">${number}</div>`;
-    }).join("");
+    steps.push({
+        array: [...arr],
+        comparing: [],
+        swapped: false,
+        sorted: [],
+        description: "Initial array"
+    });
 
-    container.appendChild(row);
-}
-
-export function bubbleSort(arr, container) {
-
-    const array = arr;
-
-    let n = array.length;
-    let totalComparisons = 0;
-    let totalSwaps = 0;
-    let i;
-
-    console.log('Initial array: ', JSON.stringify(array));
-    console.log("--------------------------------------------------");
-
-    for (i = 0; i < n - 1; i++) {
-
-        console.log(`Pass: ${i + 1}`);
+    for (let i = 0; i < n - 1; i++) {
 
         for (let j = 0; j < n - i - 1; j++) {
 
-            totalComparisons++;
+            let a = arr[j];
+            let b = arr[j + 1];
+            let swapped = false;
 
-            if (array[j] > array[j + 1]) {
-
-                [array[j], array[j + 1]] = [array[j + 1], array[j]];
-                totalSwaps++;
-
-                console.log(`Swapped ${array[j + 1]} & ${array[j]} -> `, JSON.stringify(array));
-
-                renderArr(array, i, container);
+            if (a > b) {
+                [arr[j], arr[j + 1]] = [arr[j + 1], arr[j]];
+                swapped = true;
             }
-            else {
-                console.log(`Compared ${array[j]} & ${array[j + 1]} -> ${array[j]} < ${array[j + 1]}`);
-            }
+
+            steps.push({
+                array: [...arr],
+                comparing: [j, j + 1],
+                swapped: swapped,
+                sorted: Array.from(
+                    { length: i },
+                    (_, k) => n - 1 - k
+                ),
+                description: swapped
+                    ? `Swapped ${a} and ${b}`
+                    : `Compared ${a} and ${b}. No swap needed.`
+            });
         }
+
+        steps.push({
+            array: [...arr],
+            comparing: [],
+            swapped: false,
+            sorted: Array.from(
+                { length: i + 1 },
+                (_, k) => n - 1 - k
+            ),
+            description: `Pass ${i + 1} completed`
+        });
     }
 
-    console.log("--------------------------------------------------");
-    console.log('Final Array: ', JSON.stringify(array));
-    console.log('Total Pass: ', i);
-    console.log(`Total Comparisons: ${totalComparisons} | Total Swaps: ${totalSwaps}`);
+    steps.push({
+        array: [...arr],
+        comparing: [],
+        swapped: false,
+        sorted: Array.from({ length: n }, (_, i) => i),
+        description: "Array completely sorted!"
+    });
 
-    return {
-        comparisons: totalComparisons,
-        swaps: totalSwaps,
-        passes: i
-    };
-
+    return steps;
 }
 
-export function selectionSort(arr, container) {
 
-    const array = arr;
+export function selectionSortSteps(arr) {
 
-    let n = array.length;
-    let totalComparisons = 0;
-    let totalSwaps = 0;
-    let i;
+    const steps = [];
+    const n = arr.length;
 
-    console.log("Initial Array:", JSON.stringify(array));
-    console.log("--------------------------------------------------");
+    let comparisons = 0;
+    let swaps = 0;
 
-    for (i = 0; i < n - 1; i++) {
+    steps.push({
+        array: [...arr],
+        comparing: [],
+        swapped: false,
+        sorted: [],
+        minimum: null,
+        description: "Initial array"
+    });
+
+    for (let i = 0; i < n - 1; i++) {
 
         let minIdx = i;
-        console.log(`\nPASS ${i + 1} (Looking for min from index ${i} to ${n - 1}):`);
 
         for (let j = i + 1; j < n; j++) {
 
-            totalComparisons++;
-            if (array[j] < array[minIdx]) {
+            const previousMinIdx = minIdx;
+
+            if (arr[j] < arr[minIdx]) {
                 minIdx = j;
             }
-        }
 
-        console.log(`  Smallest found: ${array[minIdx]} at index ${minIdx}`);
+            steps.push({
+                array: [...arr],
+                comparing: [previousMinIdx, j],
+                swapped: false,
+                sorted: Array.from({ length: i }, (_, k) => k),
+                minimum: minIdx,
+                description: `Checking ${arr[j]}`
+            });
+        }
 
         if (minIdx !== i) {
 
-            [array[i], array[minIdx]] = [array[minIdx], array[i]];
-            totalSwaps++;
-            console.log(`  Swapped index ${i} (${array[minIdx]}) with index ${minIdx} (${array[i]})`);
+            const a = arr[i];
+            const b = arr[minIdx];
 
-            renderArr(array, i, container);
+            [arr[i], arr[minIdx]] = [arr[minIdx], arr[i]];
+            swaps++;
+
+            steps.push({
+                array: [...arr],
+                comparing: [i, minIdx],
+                swapped: true,
+                sorted: Array.from({ length: i + 1 }, (_, k) => k),
+                minimum: null,
+                description: `Swapped ${a} and ${b}`
+            });
 
         } else {
 
-            console.log(`  ${array[i]} is already in the right spot (No swap needed)`);
+            steps.push({
+                array: [...arr],
+                comparing: [],
+                swapped: false,
+                sorted: Array.from({ length: i + 1 }, (_, k) => k),
+                minimum: null,
+                description: `${arr[i]} is already in the correct position`
+            });
         }
-
-        console.log(`End of Pass ${i + 1}: ${JSON.stringify(array)}`);
     }
 
-    console.log("--------------------------------------------------");
-    console.log("Final Sorted Array:", JSON.stringify(array));
-    console.log('Total Pass: ', i);
-    console.log(`Total Comparisons: ${totalComparisons} | Total Swaps: ${totalSwaps}`);
+    steps.push({
+        array: [...arr],
+        comparing: [],
+        swapped: false,
+        sorted: Array.from({ length: n }, (_, i) => i),
+        minimum: null,
+        description: "Array completely sorted!"
+    });
 
-    return {
-        comparisons: totalComparisons,
-        swaps: totalSwaps,
-        passes: i
-    };
+    return steps;
 }

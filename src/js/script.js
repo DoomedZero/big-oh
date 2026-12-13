@@ -1,75 +1,162 @@
-import { bubbleSort, selectionSort } from "./sorting.js";
+import { bubbleSortSteps, selectionSortSteps } from "./sorting.js";
 
-const sortMethod1 = document.getElementById('sort-method-1');
-const sortMethod2 = document.getElementById('sort-method-2');
+const arrInput = document.getElementById("array-input");
+const sortMethod = document.getElementById("sort-method");
+const sortButton = document.getElementById("sort-button");
 
-const sortButton = document.getElementById('sort-button');
+const container = document.getElementById("container");
+const title = document.getElementById("sort-title");
+const description = document.getElementById("step-description");
 
-const arrInput = document.getElementById('array-input');
+const progress = document.getElementById("step-progress");
+const playButton = document.getElementById("play-step");
 
-arrInput.value = "64, 34, 25, 12, 22, 11, 90, 5";
+const prevButton = document.getElementById("prev-step");
+const nextButton = document.getElementById("next-step");
 
-const container1 = document.getElementById('container-1');
-const title1 = document.getElementById('title-1');
-const statsContainer1 = document.getElementById('stats-1')
+let steps = [];
+let currentStep = 0;
+let isPlaying = false;
+let playTimer;
 
-const container2 = document.getElementById('container-2');
-const title2 = document.getElementById('title-2');
-const statsContainer2 = document.getElementById('stats-2');
+function generateSteps(arr) {
 
-let stats1;
-let stats2;
+    if (sortMethod.value === "bubble") {
+        return bubbleSortSteps([...arr]);
+    }
 
-sortButton.addEventListener('click', () => {
+    return selectionSortSteps([...arr]);
+}
 
-    container1.innerHTML = "";
-    container2.innerHTML = "";
+function renderStep() {
 
-    const arr = document.getElementById("array-input").value
+    const step = steps[currentStep];
+
+    if (!step) return;
+
+    container.innerHTML = "";
+
+    const row = document.createElement("div");
+    row.classList.add("array-row");
+
+    step.array.forEach((number, index) => {
+
+        const square = document.createElement("div");
+        square.classList.add("square");
+        square.textContent = number;
+
+        if (step.sorted.includes(index)) {
+            square.classList.add("sorted");
+        }
+        else if (step.swapped && step.comparing.includes(index)) {
+            square.classList.add("swapping");
+        }
+        else if (step.minimum === index) {
+            square.classList.add("minimum");
+        }
+        else if (step.comparing.includes(index)) {
+            square.classList.add("comparing");
+        }
+
+        row.appendChild(square);
+    });
+
+    container.appendChild(row);
+
+    description.textContent = step.description;
+    progress.value = currentStep;
+}
+function setStep(index) {
+
+    if (!steps.length) return;
+
+    currentStep = Math.max(0, Math.min(index, steps.length - 1));
+
+    renderStep();
+}
+
+function pause() {
+
+    isPlaying = false;
+    clearTimeout(playTimer);
+
+    playButton.textContent = "▶";
+}
+
+function play() {
+
+    if (isPlaying || !steps.length) return;
+
+    if (currentStep === steps.length - 1) {
+        setStep(0);
+    }
+
+    isPlaying = true;
+    playButton.textContent = "Ⅱ";
+
+    function advance() {
+
+        if (!isPlaying) return;
+
+        if (currentStep === steps.length - 1) {
+            pause();
+            return;
+        }
+
+        setStep(currentStep + 1);
+
+        playTimer = setTimeout(advance, 600);
+    }
+
+    playTimer = setTimeout(advance, 600);
+}
+
+sortButton.addEventListener("click", () => {
+
+    const arr = arrInput.value
         .split(",")
         .map(num => Number(num.trim()));
 
-    if (!arr.length || arr.some(num => !Number.isFinite(num))) {
+    if (!arrInput.value.trim() || arr.some(num => !Number.isFinite(num))) {
         alert("Enter a valid array!");
         return;
     }
 
-    switch (sortMethod1.value) {
+    pause();
 
-        case "bubble":
-            stats1 = bubbleSort([...arr], container1);
-            title1.textContent = "Bubble Sort";
-            break;
+    steps = generateSteps(arr);
+    currentStep = 0;
 
-        case "selection":
-            stats1 = selectionSort([...arr], container1);
-            title1.textContent = "Selection Sort";
-            break;
+    title.textContent = sortMethod.options[sortMethod.selectedIndex].text;
+
+    progress.max = steps.length - 1;
+
+    setStep(0);
+});
+
+playButton.addEventListener("click", () => {
+
+    if (isPlaying) {
+        pause();
+    } else {
+        play();
     }
 
-    switch (sortMethod2.value) {
+});
 
-        case "bubble":
-            stats2 = bubbleSort([...arr], container2);
-            title2.textContent = "Bubble Sort"
-            break;
+prevButton.addEventListener("click", () => {
+    pause();
+    setStep(currentStep - 1);
+});
 
-        case "selection":
-            stats2 = selectionSort([...arr], container2);
-            title2.textContent = "Selection Sort";
-            break;
-    }
+nextButton.addEventListener("click", () => {
+    pause();
+    setStep(currentStep + 1);
+});
 
-    renderStats(stats1, statsContainer1);
-    renderStats(stats2, statsContainer2);
+progress.addEventListener("input", () => {
+    pause();
+    setStep(Number(progress.value));
+});
 
-})
-
-function renderStats(stats, container) {
-
-    container.innerHTML = `
-        <p>Comparisons: ${stats.comparisons}</p>
-        <p>Swaps: ${stats.swaps}</p>
-        <p>Passes: ${stats.passes}</p>
-    `;
-}
+arrInput.value = "64, 34, 25, 12, 22, 11, 90, 5";

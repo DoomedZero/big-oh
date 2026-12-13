@@ -7,59 +7,64 @@
     <title>Big Oh</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
-        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="src/css/style.css">
 </head>
 
+
 <body>
 
-    <div class="array-controls">
+    <main>
 
-        <label for="array-input">Enter Array:</label>
+        <h1>Big Oh</h1>
 
-        <input type="text" id="array-input" placeholder="64, 34, 25, 12, 22, 11, 90, 5">
+        <div class="array-controls">
+            <label for="array-input">
+                <h3>Array:</h3>
+            </label>
+            <input type="text" id="array-input" name="array-input">
 
-        <div class="sort-selection">
-
-            <select class="sort-method" id="sort-method-1">
-
-                <option value="" disabled selected>Select Sorting Algorithm</option>
+            <select id="sort-method">
                 <option value="bubble">Bubble Sort</option>
                 <option value="selection">Selection Sort</option>
-
             </select>
 
-            <select class="sort-method" id="sort-method-2">
-
-                <option value="" disabled selected>Select Sorting Algorithm</option>
-                <option value="bubble">Bubble Sort</option>
-                <option value="selection">Selection Sort</option>
-
-            </select>
-
+            <button id="sort-button">Select</button>
         </div>
 
-        <button id="sort-button">Visualize</button>
+        <section class="visualizer">
 
-    </div>
+            <h2 id="sort-title">Select an algorithm</h2>
 
-    <div id="sort-container-wrapper">
+            <div id="container"></div>
 
-        <div class="sort-panel">
-            <h2 id="title-1"></h2>
-            <div class="container" id="container-1"></div>
-            <div class="stats" id="stats-1"></div>
-        </div>
+            <p id="step-description">Enter an array and visualize it.</p>
 
-        <div class="sort-panel">
-            <h2 id="title-2"></h2>
-            <div class="container" id="container-2"></div>
-            <div class="stats" id="stats-2"></div>
-        </div>
+            <input type="range" id="step-progress" min="0" value="0">
 
-    </div>
+            <div class="player-controls">
+
+                <button id="prev-step">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                        <rect x="5" y="5" width="2.5" height="14" />
+                        <polygon points="19,5 9,12 19,19" />
+                    </svg>
+                </button>
+
+                <button id="play-step">▶</button>
+
+                <button id="next-step">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                        <polygon points="5,5 15,12 5,19" />
+                        <rect x="16.5" y="5" width="2.5" height="14" />
+                    </svg>
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
 
     <script type="module" src="src/js/script.js"></script>
 
