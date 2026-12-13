@@ -2,6 +2,10 @@
 
 A Visual representation of sorting algorithm, currently limited only to bubble sort and selection sort
 as this is a MVP just lacking enough algorithms, the structure and base is done!
+Enter an array (Comma seperated numbers)
+select an algorithm
+see each step, how the array got sorted
+visually indicated pairs, sorted part and description for each decision.
 
 ![Bubble Sort](src/img/1.png)
 
@@ -19,6 +23,15 @@ for both- time and space
 - Visualize Algorithms
 - Bubble Sort
 - Selection Sort
+- Steps Controller
+- Play, Pause
+- Manual Next, Previous controls
+
+## Features Planned
+- Big Oh, Omega, Theta
+- Multiple sorting Algorithms
+- Search Algorithms
+- Advanced statistical analysis
 
 ## How to run?
 - The live demo
