@@ -1,0 +1,89 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Inter", sans-serif;
+}
+
+button {
+    all: unset;
+    background-color: black;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.array-controls {
+    width: fit-content;
+    margin: 0 auto;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#number-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: fit-content;
+    margin: 0 auto;
+}
+
+.array-row {
+    display: flex;
+    gap: 8px;
+}
+
+.square {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 4px;
+}
+
+/* .pass-0 {
+    background: dodgerblue;
+    color: white;
+} */
+
+.pass-1 {
+    background: #FF4D4D;
+    color: white;
+}
+
+.pass-2 {
+    background: #FF8C42;
+    color: white;
+}
+
+.pass-3 {
+    background: #FFD13B;
+    color: white;
+}
+
+.pass-4 {
+    background: #4CD97B;
+    color: white;
+}
+
+.pass-5 {
+    background: #00BCD4;
+    color: white;
+}
+
+.pass-6 {
+    background-color: #3B82F6;
+    color: white;
+}
+
+.pass-7 {
+    background-color: #8B5CF6;
+    color: white;
+}

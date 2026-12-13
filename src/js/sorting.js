@@ -1,13 +1,31 @@
 const arr = [64, 34, 25, 12, 22, 11, 90, 5];
 
-function bubbleSort(arr) {
+const container = document.getElementById("number-container");
 
-    let n = arr.length;
+function renderArr(arr, i) {
+
+    const row = document.createElement("div");
+    row.classList.add("array-row");
+
+    row.innerHTML = arr.map(number => {
+        return `<div class="square pass-${i + 1}">${number}</div>`;
+    }).join("");
+
+    container.appendChild(row);
+}
+
+export function bubbleSort(arr) {
+
+    const array = arr;
+
+    let n = array.length;
     let totalComparisons = 0;
     let totalSwaps = 0;
     let i;
 
-    console.log('Initial array: ', JSON.stringify(arr));
+    // renderArr(array, -1);
+
+    console.log('Initial array: ', JSON.stringify(array));
     console.log("--------------------------------------------------");
 
     for (i = 0; i < n - 1; i++) {
@@ -18,33 +36,40 @@ function bubbleSort(arr) {
 
             totalComparisons++;
 
-            if (arr[j] > arr[j + 1]) {
+            if (array[j] > array[j + 1]) {
 
-                [arr[j], arr[j + 1]] = [arr[j + 1], arr[j]];
+                [array[j], array[j + 1]] = [array[j + 1], array[j]];
                 totalSwaps++;
 
-                console.log(`Swapped ${arr[j + 1]} & ${arr[j]} -> `, JSON.stringify(arr));
+                console.log(`Swapped ${array[j + 1]} & ${array[j]} -> `, JSON.stringify(array));
+
+                renderArr(array, i);
             }
             else {
-                console.log(`Compared ${arr[j]} & ${arr[j + 1]} -> ${arr[j]} < ${arr[j + 1]}`);
+                console.log(`Compared ${array[j]} & ${array[j + 1]} -> ${array[j]} < ${array[j + 1]}`);
             }
         }
     }
 
     console.log("--------------------------------------------------");
-    console.log('Final Array: ', JSON.stringify(arr));
+    console.log('Final Array: ', JSON.stringify(array));
     console.log('Total Pass: ', i);
     console.log(`Total Comparisons: ${totalComparisons} | Total Swaps: ${totalSwaps}`);
 
 }
 
-function selectionSort(arr) {
-    let n = arr.length;
+export function selectionSort(arr) {
+
+    const array = arr;
+    
+    let n = array.length;
     let totalComparisons = 0;
     let totalSwaps = 0;
     let i;
 
-    console.log("Initial Array:", JSON.stringify(arr));
+    // renderArr(array, -1);
+
+    console.log("Initial Array:", JSON.stringify(array));
     console.log("--------------------------------------------------");
 
     for (i = 0; i < n - 1; i++) {
@@ -55,32 +80,37 @@ function selectionSort(arr) {
         for (let j = i + 1; j < n; j++) {
 
             totalComparisons++;
-            if (arr[j] < arr[minIdx]) {
+            if (array[j] < array[minIdx]) {
                 minIdx = j;
             }
         }
 
-        console.log(`  Smallest found: ${arr[minIdx]} at index ${minIdx}`);
+        console.log(`  Smallest found: ${array[minIdx]} at index ${minIdx}`);
 
         if (minIdx !== i) {
 
-            [arr[i], arr[minIdx]] = [arr[minIdx], arr[i]];
+            [array[i], array[minIdx]] = [array[minIdx], array[i]];
             totalSwaps++;
-            console.log(`  Swapped index ${i} (${arr[minIdx]}) with index ${minIdx} (${arr[i]})`);
+            console.log(`  Swapped index ${i} (${array[minIdx]}) with index ${minIdx} (${array[i]})`);
+
+            renderArr(array, i);
+            
         } else {
 
-            console.log(`  ${arr[i]} is already in the right spot (No swap needed)`);
+            console.log(`  ${array[i]} is already in the right spot (No swap needed)`);
+
+            renderArr(array, i);
         }
 
-        console.log(`End of Pass ${i + 1}: ${JSON.stringify(arr)}`);
+        console.log(`End of Pass ${i + 1}: ${JSON.stringify(array)}`);
     }
 
     console.log("--------------------------------------------------");
-    console.log("Final Sorted Array:", JSON.stringify(arr));
+    console.log("Final Sorted Array:", JSON.stringify(array));
     console.log('Total Pass: ', i);
     console.log(`Total Comparisons: ${totalComparisons} | Total Swaps: ${totalSwaps}`);
 }
 
 // bubbleSort(arr);
 
-selectionSort(arr);
+// selectionSort(arr);
