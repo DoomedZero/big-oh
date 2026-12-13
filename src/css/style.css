@@ -14,14 +14,16 @@ body {
 
 input {
     all: unset;
-    background-color: aliceblue;
     padding: 8px 16px;
-    border-radius: 6px;
-    border: 1px solid #ccc;
+    border-radius: 8px;
+
+    background-color: #ffffff;
+    border: 1px solid #cbd5e1;
+    color: #1e293b;
 }
 
 input:focus {
-    outline: 2px solid black;
+    outline: 2px solid #94a3b8;
     outline-offset: -2px;
 }
 
@@ -32,7 +34,9 @@ button {
     padding: 8px 16px;
     border-radius: 6px;
     cursor: pointer;
-    margin-right: 6px;
+    text-align: center;
+    max-width: fit-content;
+    margin: 0 auto;
 }
 
 .array-controls {
@@ -104,4 +108,68 @@ button {
 .pass-7 {
     background-color: #8B5CF6;
     color: white;
+}
+
+.sort-selection {
+    display: flex;
+    gap: 10px;
+}
+
+#sort-method,
+#sort-method::picker(select) {
+    appearance: base-select;
+}
+
+#sort-method {
+    font: inherit;
+    font-size: 0.95rem;
+    color: #1e293b;
+    background-color: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 0.6rem 0.9rem;
+    min-width: 260px;
+    cursor: pointer;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+#sort-method:hover {
+    outline: 2px solid #94a3b8;
+    outline-offset: -2px;
+}
+
+#sort-method::picker-icon {
+    color: #64748b;
+    transition: rotate 0.2s ease;
+}
+
+#sort-method:open::picker-icon {
+    rotate: 180deg;
+}
+
+#sort-method::picker(select) {
+    margin-top: 6px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    padding: 8px;
+
+    opacity: 0;
+    transition: opacity 0.2s ease, display 0.2s allow-discrete;
+}
+
+#sort-method:open::picker(select) {
+    opacity: 1;
+}
+
+@starting-style {
+    #sort-method :open::picker(select) {
+        opacity: 0;
+    }
+}
+
+#sort-method option {
+    padding: 0.55rem 0.75rem;
+    border-radius: 6px;
+    transition: background-color 0.15s;
 }
