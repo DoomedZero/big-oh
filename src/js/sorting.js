@@ -1,22 +1,27 @@
+
 export function bubbleSortSteps(arr) {
 
-    let steps = [];
-    let n = arr.length;
+    const steps = [];
+    const n = arr.length;
 
-    steps.push({
-        array: [...arr],
-        comparing: [],
-        swapped: false,
-        sorted: [],
-        description: "Initial array"
-    });
+    function addStep(comparing = [], swapped = false, sorted = [], description = "") {
+        steps.push({
+            array: [...arr],
+            comparing,
+            swapped,
+            sorted,
+            description
+        });
+    }
+
+    addStep([], false, [], "Initial array");
 
     for (let i = 0; i < n - 1; i++) {
 
         for (let j = 0; j < n - i - 1; j++) {
 
-            let a = arr[j];
-            let b = arr[j + 1];
+            const a = arr[j];
+            const b = arr[j + 1];
             let swapped = false;
 
             if (a > b) {
@@ -24,39 +29,28 @@ export function bubbleSortSteps(arr) {
                 swapped = true;
             }
 
-            steps.push({
-                array: [...arr],
-                comparing: [j, j + 1],
-                swapped: swapped,
-                sorted: Array.from(
-                    { length: i },
-                    (_, k) => n - 1 - k
-                ),
-                description: swapped
-                    ? `Swapped ${a} and ${b}`
-                    : `Compared ${a} and ${b}. No swap needed.`
-            });
+            addStep(
+                [j, j + 1],
+                swapped,
+                Array.from({ length: i }, (_, k) => n - 1 - k),
+                swapped ? `Swapped ${a} and ${b}` : `Compared ${a} and ${b}. No swap needed.`
+            );
         }
 
-        steps.push({
-            array: [...arr],
-            comparing: [],
-            swapped: false,
-            sorted: Array.from(
-                { length: i + 1 },
-                (_, k) => n - 1 - k
-            ),
-            description: `Pass ${i + 1} completed`
-        });
+        addStep(
+            [],
+            false,
+            Array.from({ length: i + 1 }, (_, k) => n - 1 - k),
+            `Pass ${i + 1} completed`
+        );
     }
 
-    steps.push({
-        array: [...arr],
-        comparing: [],
-        swapped: false,
-        sorted: Array.from({ length: n }, (_, i) => i),
-        description: "Array completely sorted!"
-    });
+    addStep(
+        [],
+        false,
+        Array.from({ length: n }, (_, i) => i),
+        "Array completely sorted!"
+    );
 
     return steps;
 }
@@ -67,17 +61,18 @@ export function selectionSortSteps(arr) {
     const steps = [];
     const n = arr.length;
 
-    let comparisons = 0;
-    let swaps = 0;
+    function addStep(comparing = [], swapped = false, sorted = [], description = "", minimum = null) {
+        steps.push({
+            array: [...arr],
+            comparing,
+            swapped,
+            sorted,
+            minimum,
+            description
+        });
+    }
 
-    steps.push({
-        array: [...arr],
-        comparing: [],
-        swapped: false,
-        sorted: [],
-        minimum: null,
-        description: "Initial array"
-    });
+    addStep([], false, [], "Initial array");
 
     for (let i = 0; i < n - 1; i++) {
 
@@ -91,14 +86,13 @@ export function selectionSortSteps(arr) {
                 minIdx = j;
             }
 
-            steps.push({
-                array: [...arr],
-                comparing: [previousMinIdx, j],
-                swapped: false,
-                sorted: Array.from({ length: i }, (_, k) => k),
-                minimum: minIdx,
-                description: `Checking ${arr[j]}`
-            });
+            addStep(
+                [previousMinIdx, j],
+                false,
+                Array.from({ length: i }, (_, k) => k),
+                `Checking ${arr[j]}`,
+                minIdx
+            );
         }
 
         if (minIdx !== i) {
@@ -107,38 +101,31 @@ export function selectionSortSteps(arr) {
             const b = arr[minIdx];
 
             [arr[i], arr[minIdx]] = [arr[minIdx], arr[i]];
-            swaps++;
 
-            steps.push({
-                array: [...arr],
-                comparing: [i, minIdx],
-                swapped: true,
-                sorted: Array.from({ length: i + 1 }, (_, k) => k),
-                minimum: null,
-                description: `Swapped ${a} and ${b}`
-            });
+            addStep(
+                [i, minIdx],
+                true,
+                Array.from({ length: i + 1 }, (_, k) => k),
+                `Swapped ${a} and ${b}`
+            );
 
         } else {
 
-            steps.push({
-                array: [...arr],
-                comparing: [],
-                swapped: false,
-                sorted: Array.from({ length: i + 1 }, (_, k) => k),
-                minimum: null,
-                description: `${arr[i]} is already in the correct position`
-            });
+            addStep(
+                [],
+                false,
+                Array.from({ length: i + 1 }, (_, k) => k),
+                `${arr[i]} is already in the correct position`
+            );
         }
     }
 
-    steps.push({
-        array: [...arr],
-        comparing: [],
-        swapped: false,
-        sorted: Array.from({ length: n }, (_, i) => i),
-        minimum: null,
-        description: "Array completely sorted!"
-    });
+    addStep(
+        [],
+        false,
+        Array.from({ length: n }, (_, i) => i),
+        "Array completely sorted!"
+    );
 
     return steps;
 }
