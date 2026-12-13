@@ -4,17 +4,35 @@
     box-sizing: border-box;
 }
 
+html {
+    scrollbar-gutter: stable;
+}
+
 body {
     font-family: "Inter", sans-serif;
+}
+
+input {
+    all: unset;
+    background-color: aliceblue;
+    padding: 8px 16px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+input:focus {
+    outline: 2px solid black;
+    outline-offset: -2px;
 }
 
 button {
     all: unset;
     background-color: black;
     color: white;
-    padding: 6px 12px;
+    padding: 8px 16px;
     border-radius: 6px;
     cursor: pointer;
+    margin-right: 6px;
 }
 
 .array-controls {

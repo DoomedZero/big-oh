@@ -1,5 +1,3 @@
-const arr = [64, 34, 25, 12, 22, 11, 90, 5];
-
 const container = document.getElementById("number-container");
 
 function renderArr(arr, i) {
@@ -94,12 +92,10 @@ export function selectionSort(arr) {
             console.log(`  Swapped index ${i} (${array[minIdx]}) with index ${minIdx} (${array[i]})`);
 
             renderArr(array, i);
-            
+
         } else {
 
             console.log(`  ${array[i]} is already in the right spot (No swap needed)`);
-
-            renderArr(array, i);
         }
 
         console.log(`End of Pass ${i + 1}: ${JSON.stringify(array)}`);
