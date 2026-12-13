@@ -50,12 +50,18 @@ export function bubbleSort(arr, container) {
     console.log('Total Pass: ', i);
     console.log(`Total Comparisons: ${totalComparisons} | Total Swaps: ${totalSwaps}`);
 
+    return {
+        comparisons: totalComparisons,
+        swaps: totalSwaps,
+        passes: i
+    };
+
 }
 
 export function selectionSort(arr, container) {
 
     const array = arr;
-    
+
     let n = array.length;
     let totalComparisons = 0;
     let totalSwaps = 0;
@@ -99,4 +105,10 @@ export function selectionSort(arr, container) {
     console.log("Final Sorted Array:", JSON.stringify(array));
     console.log('Total Pass: ', i);
     console.log(`Total Comparisons: ${totalComparisons} | Total Swaps: ${totalSwaps}`);
+
+    return {
+        comparisons: totalComparisons,
+        swaps: totalSwaps,
+        passes: i
+    };
 }
